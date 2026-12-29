@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { CategoryIndex } from "@/components/category-index";
+import { HeroCarousel, type HeroSlide } from "@/components/hero-carousel";
 import { ProductCard } from "@/components/product-card";
 import { Reveal } from "@/components/reveal";
 import { SectionHead } from "@/components/section-head";
@@ -12,6 +13,29 @@ import {
   getJournalPosts,
   getNewArrivals,
 } from "@/lib/store";
+
+const HERO_SLIDES: readonly HeroSlide[] = [
+  {
+    src: "https://images.pexels.com/photos/20578707/pexels-photo-20578707.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1800&h=1200",
+    alt: "پالتوی پشمیِ بلندِ بوتیک شیما در کالکشنِ زمستان",
+    objectPosition: "50% 45%",
+  },
+  {
+    src: "https://images.pexels.com/photos/7682074/pexels-photo-7682074.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1800&h=1200",
+    alt: "جزئیاتِ یقه و دوختِ ترنچِ عاجیِ بوتیک شیما",
+    objectPosition: "50% 35%",
+  },
+  {
+    src: "https://images.pexels.com/photos/20578709/pexels-photo-20578709.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1800&h=1200",
+    alt: "نمای جانبیِ پالتوی پشمیِ شیما در رنگِ شنی",
+    objectPosition: "50% 38%",
+  },
+  {
+    src: "https://images.pexels.com/photos/12349052/pexels-photo-12349052.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1800&h=1200",
+    alt: "ترنچ‌کتِ کلاسیکِ کرم از کالکشنِ پاییز و زمستانِ شیما",
+    objectPosition: "50% 25%",
+  },
+];
 
 const EDITORIAL_EDITS = [
   {
@@ -120,69 +144,55 @@ export default function HomePage() {
   return (
     <>
       {/* ───────────────────────────────────────────── hero */}
-      <section className="relative isolate overflow-hidden">
-        <div className="relative h-[86svh] min-h-[560px] w-full overflow-hidden">
-          <img
-            src="https://images.pexels.com/photos/20578707/pexels-photo-20578707.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1800&h=1200"
-            alt="کالکشنِ زمستانیِ بوتیک شیما"
-            className="absolute inset-0 h-full w-full object-cover animate-slow-zoom"
-          />
-          <div
-            className="absolute inset-0"
-            style={{
-              backgroundImage:
-                "linear-gradient(to top, rgba(22,19,15,0.72) 0%, rgba(22,19,15,0.18) 42%, rgba(22,19,15,0.32) 100%)",
-            }}
-          />
-
-          <div className="relative mx-auto flex h-full max-w-[1680px] flex-col justify-end px-4 pb-7 md:px-10 md:pb-10">
-            <div className="max-w-3xl text-bone">
-              <div className="flex items-center gap-4">
-                <span className="h-px w-12 bg-bone/50" />
-                <span className="eyebrow text-bone/75">Boutique Shima · Winter 1404</span>
-              </div>
-              <h1 className="mt-6 text-[40px] font-extralight leading-[1.12] tracking-[-0.01em] md:text-[76px]">
-                وقارِ استایل،
-                <br />
-                در انتخابِ شیما
-              </h1>
-              <p className="mt-6 max-w-md text-[14px] leading-8 text-bone/75 md:text-[15px] md:leading-9">
-                کالکشنِ پاییز و زمستانِ بوتیک شیما؛ مجموعه‌ای دست‌چین از پوشاکِ ترک، پالتوهای پشمی
-                و ابریشم‌های لطیف در لاهیجان، خیابان شیشه‌گران.
-              </p>
-              <div className="mt-8 flex flex-wrap items-center gap-3">
-                <Link
-                  to="/collections/noir-hiver"
-                  className="bg-bone px-7 py-3.5 text-[13px] text-ink transition-colors duration-500 hover:bg-bronze hover:text-bone"
-                >
-                  مشاهدهٔ کالکشن
-                </Link>
-                <Link
-                  to="/shop"
-                  className="border border-bone/40 px-7 py-3.5 text-[13px] text-bone backdrop-blur-sm transition-colors duration-500 hover:border-bone"
-                >
-                  گشتن در فروشگاه
-                </Link>
-              </div>
+      <HeroCarousel
+        slides={HERO_SLIDES}
+        footer={
+          <div className="mt-4 flex items-end justify-between gap-6 border-t border-bone/20 pt-5 text-bone/55">
+            <div className="hidden items-center gap-3 md:flex">
+              <span className="text-[10px] tracking-[0.3em]">اسکرول</span>
+              <span className="h-8 w-px bg-bone/35" />
             </div>
-
-            <div className="mt-10 flex items-end justify-between gap-6 border-t border-bone/20 pt-5 text-bone/55">
-              <div className="hidden items-center gap-3 md:flex">
-                <span className="text-[10px] tracking-[0.3em]">اسکرول</span>
-                <span className="h-8 w-px bg-bone/35" />
-              </div>
-              <div className="grid flex-1 grid-cols-2 gap-4 md:grid-cols-4 md:gap-8">
-                {STATS.map((stat) => (
-                  <div key={stat.label}>
-                    <p className="text-[19px] font-light text-bone md:text-[22px]">{stat.value}</p>
-                    <p className="mt-0.5 text-[11px] text-bone/55">{stat.label}</p>
-                  </div>
-                ))}
-              </div>
+            <div className="grid flex-1 grid-cols-2 gap-4 md:grid-cols-4 md:gap-8">
+              {STATS.map((stat) => (
+                <div key={stat.label}>
+                  <p className="text-[19px] font-light text-bone md:text-[22px]">{stat.value}</p>
+                  <p className="mt-0.5 text-[11px] text-bone/55">{stat.label}</p>
+                </div>
+              ))}
             </div>
           </div>
+        }
+      >
+        <div className="max-w-3xl text-bone">
+          <div className="flex items-center gap-4">
+            <span className="h-px w-12 bg-bone/50" />
+            <span className="eyebrow text-bone/75">Boutique Shima · Winter 1404</span>
+          </div>
+          <h1 className="mt-6 text-[40px] font-extralight leading-[1.12] tracking-[-0.01em] md:text-[76px]">
+            وقارِ استایل،
+            <br />
+            در انتخابِ شیما
+          </h1>
+          <p className="mt-6 max-w-md text-[14px] leading-8 text-bone/75 md:text-[15px] md:leading-9">
+            کالکشنِ پاییز و زمستانِ بوتیک شیما؛ مجموعه‌ای دست‌چین از پوشاکِ ترک، پالتوهای پشمی
+            و ابریشم‌های لطیف در لاهیجان، خیابان شیشه‌گران.
+          </p>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Link
+              to="/collections/noir-hiver"
+              className="bg-bone px-7 py-3.5 text-[13px] text-ink transition-colors duration-500 hover:bg-bronze hover:text-bone"
+            >
+              مشاهدهٔ کالکشن
+            </Link>
+            <Link
+              to="/shop"
+              className="border border-bone/40 px-7 py-3.5 text-[13px] text-bone backdrop-blur-sm transition-colors duration-500 hover:border-bone"
+            >
+              گشتن در فروشگاه
+            </Link>
+          </div>
         </div>
-      </section>
+      </HeroCarousel>
 
       {/* ───────────────────────────────────── women category strip */}
       <section className="mx-auto max-w-[1680px] px-4 pt-12 pb-6 md:px-10 md:pt-16 md:pb-8">
