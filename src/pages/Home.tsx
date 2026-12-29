@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { CategoryIndex } from "@/components/category-index";
 import { HeroCarousel, type HeroSlide } from "@/components/hero-carousel";
 import { ProductCard } from "@/components/product-card";
 import { Reveal } from "@/components/reveal";
@@ -76,23 +75,80 @@ const EDITORIAL_EDITS = [
   },
 ];
 
-const SERVICES = [
+const CURATED_BRANDS = [
   {
-    index: "۰۱",
-    title: "انتخابِ دست‌چین",
-    text: "گردآوریِ فصلیِ پوشاک ترک و مدل‌های خاص با تمرکز بر دوخت و پارچهٔ ممتاز.",
+    name: "İpekyol",
+    nameFa: "ایپک‌یول · دوختِ استانبول",
+    href: "/shop?category=tailoring",
+    image:
+      "https://images.pexels.com/photos/30721037/pexels-photo-30721037.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=500",
+    objectPosition: "50% 25%",
   },
   {
-    index: "۰۲",
-    title: "تضمینِ تعویض",
-    text: "۷ روز مهلتِ تعویض یا مرجوعی با تگِ اصلی و بسته‌بندیِ کاملِ شیما.",
+    name: "Vakko",
+    nameFa: "واکو · ابریشم و پشم",
+    href: "/collections/silk-dune",
+    image:
+      "https://images.pexels.com/photos/28452456/pexels-photo-28452456.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=500",
+    objectPosition: "50% 35%",
   },
   {
-    index: "۰۳",
-    title: "مشاورهٔ حضوری و آنلاین",
-    text: "راهنماییِ سایز و ست‌کردن در بوتیکِ لاهیجان یا از طریقِ تماس و تلگرام.",
+    name: "Machka",
+    nameFa: "ماچکا · مینیمالِ شب",
+    href: "/collections/noir-hiver",
+    image:
+      "https://images.pexels.com/photos/36617116/pexels-photo-36617116.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=500",
+    objectPosition: "50% 30%",
   },
-];
+  {
+    name: "Nocturne",
+    nameFa: "نوکتورْن · استایلِ معاصر",
+    href: "/shop?category=dresses",
+    image:
+      "https://images.pexels.com/photos/29977336/pexels-photo-29977336.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=500",
+    objectPosition: "50% 22%",
+  },
+  {
+    name: "Network",
+    nameFa: "نِت‌ورک · پالتو و ترنچ",
+    href: "/shop?category=outerwear",
+    image:
+      "https://images.pexels.com/photos/36178530/pexels-photo-36178530.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=500",
+    objectPosition: "50% 20%",
+  },
+  {
+    name: "Koton",
+    nameFa: "کوتون · منتخبِ فصلی",
+    href: "/shop?category=knitwear",
+    image:
+      "https://images.pexels.com/photos/31132019/pexels-photo-31132019.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=500",
+    objectPosition: "50% 25%",
+  },
+  {
+    name: "Beymen Club",
+    nameFa: "بیمن کلاب · کَپسولِ روزمره",
+    href: "/shop?category=bottoms",
+    image:
+      "https://images.pexels.com/photos/37512797/pexels-photo-37512797.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=500",
+    objectPosition: "50% 30%",
+  },
+  {
+    name: "Yargıcı",
+    nameFa: "یارگیجی · کیف و اکسسوری",
+    href: "/shop?category=leather-goods",
+    image:
+      "https://images.pexels.com/photos/27227257/pexels-photo-27227257.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=500",
+    objectPosition: "50% 50%",
+  },
+  {
+    name: "Derimod",
+    nameFa: "دریمُد · چرم و بوتِ طبیعی",
+    href: "/shop?category=footwear",
+    image:
+      "https://images.pexels.com/photos/26856061/pexels-photo-26856061.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=500",
+    objectPosition: "50% 55%",
+  },
+] as const;
 
 const STATS = [
   { value: "۲۴+", label: "هزار دنبال‌کننده در اینستاگرام" },
@@ -406,42 +462,59 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ───────────────────────────────────── categories index */}
+      {/* ───────────────────────────────────── curated brands */}
       <section className="hairline-t border-ink/10">
-        <div className="mx-auto grid max-w-[1680px] gap-12 px-4 py-24 md:px-10 md:py-32 lg:grid-cols-[1fr_1.25fr] lg:gap-24">
+        <div className="mx-auto max-w-[1680px] px-4 py-24 md:px-10 md:py-32">
           <Reveal>
-            <div className="flex items-center gap-4">
-              <span className="eyebrow text-bronze">۰۴</span>
-              <span className="h-px w-10 bg-ink/25" />
-              <span className="eyebrow text-ink/40">Index</span>
-            </div>
-            <h2 className="mt-5 text-[30px] font-extralight leading-[1.3] md:text-[40px]">
-              فهرستِ
-              <br />
-              دسته‌بندی‌ها
-            </h2>
-            <p className="mt-6 max-w-md text-[14px] leading-8 text-ink/60">
-              از پالتوی بیرونی تا کفش و کیف و شالِ تکمیل‌کننده — هشت خانوادهٔ محصول در بوتیک
-              شیما، دست‌چین‌شده برای استایلِ زنانهٔ ماندگار.
-            </p>
-            <div className="mt-10 space-y-5">
-              {SERVICES.map((service) => (
-                <div key={service.index} className="flex gap-5">
-                  <span className="shrink-0 text-[11px] tracking-[0.2em] text-bronze">
-                    {service.index}
-                  </span>
-                  <div>
-                    <p className="text-[14.5px] text-ink">{service.title}</p>
-                    <p className="mt-1 text-[12.5px] leading-7 text-ink/50">{service.text}</p>
-                  </div>
-                </div>
-              ))}
-            </div>
+            <SectionHead
+              index="۰۴"
+              eyebrow="Curated Labels"
+              title="برندهای محبوب"
+              latin="Selected Turkish Houses"
+              description="منتخبی از خانه‌های مدِ ترک که کالکشنِ فصلیِ بوتیک شیما از میانِ دوخت، پارچه و طراحیِ آن‌ها دست‌چین می‌شود."
+              href="/shop"
+              hrefLabel="مشاهدهٔ همه"
+            />
           </Reveal>
 
-          <Reveal delay={120}>
-            <CategoryIndex categories={categories} />
-          </Reveal>
+          <div className="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 md:mt-16 md:gap-5 lg:grid-cols-3">
+            {CURATED_BRANDS.map((brand, i) => (
+              <Reveal key={brand.name} delay={(i % 3) * 80}>
+                <Link
+                  to={brand.href}
+                  className="group relative block aspect-[16/8.5] overflow-hidden border border-ink/12 bg-ink-2"
+                >
+                  <img
+                    src={brand.image}
+                    alt={`${brand.name} — ${brand.nameFa}`}
+                    loading="lazy"
+                    decoding="async"
+                    style={{ objectPosition: brand.objectPosition }}
+                    className="h-full w-full object-cover transition-transform duration-[1300ms] ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:scale-[1.05]"
+                  />
+                  <div
+                    className="pointer-events-none absolute inset-0"
+                    style={{
+                      backgroundImage:
+                        "linear-gradient(to right, rgba(22,19,15,0.88) 0%, rgba(22,19,15,0.48) 44%, rgba(22,19,15,0.08) 100%)",
+                    }}
+                  />
+                  <div className="absolute inset-y-0 end-0 flex w-[58%] flex-col items-end justify-end p-5 text-end md:p-6">
+                    <span className="text-[11px] font-light tracking-[0.03em] text-bronze-2/90">
+                      {brand.nameFa}
+                    </span>
+                    <p
+                      dir="ltr"
+                      className="mt-1.5 font-display text-[24px] font-light uppercase leading-none tracking-[0.18em] text-bone transition-transform duration-500 ease-[cubic-bezier(0.23,1,0.32,1)] [@media(hover:hover)_and_(pointer:fine)]:group-hover:-translate-y-0.5 md:text-[28px]"
+                    >
+                      {brand.name}
+                    </p>
+                    <span className="mt-3 h-px w-8 bg-bone/30 transition-colors duration-500 [@media(hover:hover)_and_(pointer:fine)]:group-hover:bg-bronze-2" />
+                  </div>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
