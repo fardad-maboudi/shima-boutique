@@ -12,28 +12,6 @@ export function SiteFooter({
 }) {
   return (
     <footer className="relative overflow-hidden bg-ink text-bone">
-      {/* giant brand marquee */}
-      <div className="hairline-b overflow-hidden border-bone/15 py-10">
-        <div dir="ltr" className="flex w-max animate-marquee-slow items-center gap-14">
-          {[0, 1].map((dup) => (
-            <div key={dup} className="flex items-center gap-14">
-              {Array.from({ length: 4 }).map((_, i) => (
-                <span key={`${dup}-${i}`} className="flex items-center gap-14">
-                  <img
-                    src={siteConfig.logoUrl}
-                    alt={siteConfig.name}
-                    className="h-14 w-auto object-contain opacity-90 brightness-0 invert md:h-20"
-                  />
-                  <span className="eyebrow text-[10px] text-bronze-2/70">
-                    {siteConfig.brandLatin}
-                  </span>
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </div>
-
       <div className="mx-auto max-w-[1680px] px-4 py-16 md:px-10 md:py-24">
         <div className="grid gap-14 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div className="max-w-sm">

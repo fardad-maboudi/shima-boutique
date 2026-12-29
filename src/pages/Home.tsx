@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { BoutiquePromise } from "@/components/boutique-promise";
 import { HeroCarousel, type HeroSlide } from "@/components/hero-carousel";
 import { ProductCard } from "@/components/product-card";
 import { Reveal } from "@/components/reveal";
@@ -619,16 +620,25 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* ───────────────────────────────────── manifesto & guarantees */}
+      <BoutiquePromise />
+
       {/* ───────────────────────────────────── visit boutique cta */}
       <section className="relative isolate overflow-hidden">
         <div className="relative min-h-[440px] w-full md:min-h-[540px]">
           <img
-            src="https://images.pexels.com/photos/31132019/pexels-photo-31132019.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1600&h=1000"
+            src="/images/visit-boutique.jpg"
             alt="بوتیک شیما در لاهیجان"
             loading="lazy"
-            className="absolute inset-0 h-full w-full object-cover"
+            className="absolute inset-0 h-full w-full -scale-x-100 object-cover object-[68%_20%]"
           />
-          <div className="absolute inset-0 bg-ink/55" />
+          <div
+            className="absolute inset-0"
+            style={{
+              backgroundImage:
+                "linear-gradient(to left, rgba(22,19,15,0.82) 0%, rgba(22,19,15,0.56) 46%, rgba(22,19,15,0.22) 100%)",
+            }}
+          />
           <div className="relative mx-auto flex min-h-[440px] max-w-[1680px] flex-col items-start justify-center px-4 py-16 text-bone md:min-h-[540px] md:px-10">
             <Reveal>
               <span className="eyebrow text-bronze-2/80">Visit Boutique Shima</span>
