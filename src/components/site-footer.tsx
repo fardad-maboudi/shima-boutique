@@ -12,7 +12,17 @@ export function SiteFooter({
 }) {
   return (
     <footer className="relative overflow-hidden bg-ink text-bone">
-      <div className="mx-auto max-w-[1680px] px-4 py-16 md:px-10 md:py-24">
+      <div
+        aria-hidden="true"
+        dir="ltr"
+        className="pointer-events-none absolute inset-x-0 bottom-0 flex select-none items-end justify-center overflow-hidden"
+      >
+        <span className="translate-y-[14%] font-display text-[25vw] font-light uppercase leading-[0.8] tracking-[0.16em] text-bone/[0.04] md:text-[21vw] xl:text-[300px]">
+          SHIMA
+        </span>
+      </div>
+
+      <div className="relative z-10 mx-auto max-w-[1680px] px-4 py-16 md:px-10 md:py-24">
         <div className="grid gap-14 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
           <div className="max-w-sm">
             <p className="eyebrow text-bronze-2/70">Newsletter</p>
