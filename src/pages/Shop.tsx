@@ -7,7 +7,6 @@ import { getCategories, getCollections, getShopProducts } from "@/lib/store";
 type Search = {
   category?: string;
   collection?: string;
-  audience?: string;
   sort?: string;
 };
 
@@ -16,12 +15,6 @@ const SORTS = [
   { value: "newest", label: "تازه‌ترین" },
   { value: "price-asc", label: "ارزان‌ترین" },
   { value: "price-desc", label: "گران‌ترین" },
-];
-
-const AUDIENCES = [
-  { value: "all", label: "همه" },
-  { value: "women", label: "زنانه" },
-  { value: "men", label: "مردانه" },
 ];
 
 function buildHref(current: Search, patch: Search): string {
@@ -39,7 +32,6 @@ export default function ShopPage() {
   const current: Search = {
     category: searchParams.get("category") ?? "all",
     collection: searchParams.get("collection") ?? "all",
-    audience: searchParams.get("audience") ?? "all",
     sort: searchParams.get("sort") ?? "curated",
   };
 
@@ -67,7 +59,7 @@ export default function ShopPage() {
           </h1>
           <p className="mt-5 max-w-xl text-[14px] leading-8 text-ink/60">
             {activeCategory?.description ??
-              "مجموعهٔ کاملِ بوتیک شیما؛ پوشاکِ منتخبِ ترک، پالتوها، کت‌ها، بافت‌های پشمی و اکسسوری با کیفیتِ تضمینی."}
+              "مجموعهٔ کاملِ پوشاک، کفش، کیف و اکسسوریِ زنانهٔ بوتیک شیما؛ منتخبِ ترک با کیفیتِ تضمینی."}
           </p>
         </div>
       </section>
@@ -89,22 +81,6 @@ export default function ShopPage() {
                   to={buildHref(current, { category: cat.slug })}
                   active={current.category === cat.slug}
                   label={cat.title}
-                />
-              ))}
-            </div>
-          </div>
-
-          <span className="h-5 w-px shrink-0 bg-ink/15" />
-
-          <div className="flex items-center gap-2">
-            <span className="eyebrow shrink-0 text-ink/35">Line</span>
-            <div className="flex items-center gap-1.5">
-              {AUDIENCES.map((aud) => (
-                <FilterChip
-                  key={aud.value}
-                  to={buildHref(current, { audience: aud.value })}
-                  active={current.audience === aud.value}
-                  label={aud.label}
                 />
               ))}
             </div>

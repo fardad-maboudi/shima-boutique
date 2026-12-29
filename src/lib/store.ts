@@ -20,7 +20,6 @@ const SUBSCRIBERS_STORAGE_KEY = "shima_subscribers_v1";
 export type ShopFilters = {
   category?: string;
   collection?: string;
-  audience?: string;
   sort?: string;
 };
 
@@ -80,9 +79,6 @@ export function getShopProducts(filters: ShopFilters): Product[] {
   }
   if (filters.collection && filters.collection !== "all") {
     all = all.filter((p) => p.collectionSlug === filters.collection);
-  }
-  if (filters.audience && filters.audience !== "all") {
-    all = all.filter((p) => p.audience === filters.audience || p.audience === "unisex");
   }
   switch (filters.sort) {
     case "price-asc":

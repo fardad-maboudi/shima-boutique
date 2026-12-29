@@ -15,7 +15,7 @@ export type Product = {
   compareAtPrice: number | null;
   categorySlug: string;
   collectionSlug: string | null;
-  audience: "women" | "men" | "unisex";
+  audience: "women";
   images: string[];
   colors: ProductColor[];
   sizes: string[];

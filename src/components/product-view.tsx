@@ -115,13 +115,7 @@ export function ProductView({ product }: { product: Product }) {
       {/* info */}
       <div className="lg:sticky lg:top-[130px] lg:self-start">
         <div className="flex items-center gap-4">
-          <span className="eyebrow text-bronze">
-            {product.audience === "men"
-              ? "Menswear"
-              : product.audience === "unisex"
-                ? "Unisex"
-                : "Womenswear"}
-          </span>
+          <span className="eyebrow text-bronze">Womenswear</span>
           <span className="h-px w-8 bg-ink/20" />
           <span className="eyebrow text-ink/40">{product.nameLatin}</span>
         </div>

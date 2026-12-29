@@ -13,13 +13,43 @@ import {
   getNewArrivals,
 } from "@/lib/store";
 
-const MATERIALS = [
-  "پشمِ مرینوس",
-  "ابریشمِ طبیعیِ گیلان",
-  "کالکشنِ منتخبِ ترک",
-  "کشمیرِ لطیف",
-  "پنبهٔ کامبیا",
-  "مخملِ ابریشمی",
+const EDITORIAL_EDITS = [
+  {
+    slug: "/collections/noir-hiver",
+    brand: "Noir Hiver",
+    title: "نْوار اِویِر",
+    offer: "تا ۱۵٪ تخفیفِ کالکشنِ زمستان",
+    season: "Winter 1404",
+    image:
+      "https://images.pexels.com/photos/29977336/pexels-photo-29977336.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1050",
+  },
+  {
+    slug: "/collections/silk-dune",
+    brand: "Silk & Dune",
+    title: "تپهٔ ابریشم",
+    offer: "منتخبِ پاییز · ابریشم و پشمِ ترک",
+    season: "Autumn 1404",
+    image:
+      "https://images.pexels.com/photos/34239221/pexels-photo-34239221.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1050",
+  },
+  {
+    slug: "/collections/atelier-capsule",
+    brand: "Shima Capsule",
+    title: "کَپسولِ شیما",
+    offer: "۱۲ قطعهٔ همیشه‌سبزِ کمدِ شما",
+    season: "Evergreen",
+    image:
+      "https://images.pexels.com/photos/36178530/pexels-photo-36178530.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1050",
+  },
+  {
+    slug: "/collections/leather-and-step",
+    brand: "Leather & Step",
+    title: "چرم و گام",
+    offer: "بوت و کیفِ زنانه · ارسالِ رایگان",
+    season: "Footwear & Bags",
+    image:
+      "https://images.pexels.com/photos/27256469/pexels-photo-27256469.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1050",
+  },
 ];
 
 const SERVICES = [
@@ -69,8 +99,8 @@ const LOOKBOOK = [
     latin: "Look 04",
   },
   {
-    src: "https://images.pexels.com/photos/41378475/pexels-photo-41378475.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=1000",
-    caption: "پالتوی مردانهٔ مَرد",
+    src: "https://images.pexels.com/photos/27256469/pexels-photo-27256469.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=1000",
+    caption: "بوتِ بلندِ نیلوفر",
     latin: "Look 05",
   },
   {
@@ -154,61 +184,79 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* ───────────────────────────────────── material marquee */}
-      <section className="hairline-t overflow-hidden border-ink/10 py-6 md:py-8">
-        <div dir="ltr" className="flex w-max animate-marquee items-center">
-          {[0, 1].map((dup) => (
-            <div key={dup} className="flex items-center">
-              {MATERIALS.map((item) => (
-                <span key={`${dup}-${item}`} className="flex items-center">
-                  <span className="px-7 text-[19px] font-extralight tracking-[0.02em] text-ink/70 md:px-10 md:text-[26px]">
-                    {item}
-                  </span>
-                  <span className="text-bronze">◆</span>
-                </span>
-              ))}
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ───────────────────────────────────── brand statement */}
-      <section className="mx-auto max-w-[1680px] overflow-x-clip px-4 py-20 md:px-10 md:py-32">
-        <Reveal className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-          <div>
-            <div className="flex items-center gap-4">
-              <span className="eyebrow text-bronze">۰۱</span>
-              <span className="h-px w-10 bg-ink/25" />
-              <span className="eyebrow text-ink/40">Manifesto</span>
-            </div>
-            <h2 className="mt-5 text-[26px] font-extralight leading-[1.5] text-ink md:text-[34px]">
-              انتخابِ درست،
-              <br />
-              آرامشِ هر روز است
-            </h2>
-          </div>
-          <div className="text-[15px] font-light leading-9 text-ink/70 md:text-[16px] md:leading-10">
-            <p>
-              بوتیک شیما با عشق به جزئیات و کیفیت ساخته شده است؛ از انتخابِ مستقیمِ پوشاکِ
-              برگزیدهٔ ترک تا چیدمانِ کالکشن‌هایی که تن‌خور، بافت و دوامِ آن‌ها پیش از رسیدن
-              به قفسه آزموده می‌شود.
-            </p>
-            <p className="mt-6">
-              ما به جای انبوهِ مدل‌های تکراری، قطعاتِ محدود و اصیل را گرد هم می‌آوریم —
-              لباس‌هایی که سال‌ها بعد هم به همان اندازهٔ روزِ اول زیبا و پوشیدنی بمانند.
-            </p>
-            <Link to="/about" className="link-line mt-8 inline-block text-[13px] text-bronze">
-              روایتِ کاملِ بوتیک شیما
-            </Link>
+      {/* ───────────────────────────────────── women category strip */}
+      <section className="mx-auto max-w-[1680px] px-4 pt-12 pb-6 md:px-10 md:pt-16 md:pb-8">
+        <Reveal>
+          <div className="no-scrollbar flex snap-x snap-mandatory gap-3.5 overflow-x-auto pb-2 lg:grid lg:grid-cols-8 lg:gap-4 lg:overflow-visible lg:pb-0">
+            {categories.map((category) => (
+              <Link
+                key={category.slug}
+                to={`/shop?category=${category.slug}`}
+                className="group w-[124px] shrink-0 snap-start sm:w-[144px] lg:w-auto"
+              >
+                <div className="img-fade relative aspect-square overflow-hidden border border-ink/10 bg-porcelain">
+                  {category.image ? (
+                    <img
+                      src={category.image}
+                      alt={category.title}
+                      loading="lazy"
+                      className="h-full w-full object-cover transition-transform duration-[900ms] ease-out group-hover:scale-[1.06]"
+                    />
+                  ) : null}
+                </div>
+                <p className="mt-3 text-center text-[12.5px] font-light text-ink transition-colors group-hover:text-bronze md:text-[13px]">
+                  {category.title}
+                </p>
+              </Link>
+            ))}
           </div>
         </Reveal>
+      </section>
+
+      {/* ───────────────────────────────────── editorial brand banners */}
+      <section className="mx-auto max-w-[1680px] px-4 pt-2 pb-16 md:px-10 md:pt-4 md:pb-24">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4 md:gap-5">
+          {EDITORIAL_EDITS.map((edit, i) => (
+            <Reveal key={edit.slug} delay={i * 90}>
+              <Link
+                to={edit.slug}
+                className="group relative block aspect-[4/4.3] overflow-hidden border border-ink/12 bg-ink-2"
+              >
+                <img
+                  src={edit.image}
+                  alt={edit.title}
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-[1300ms] ease-out group-hover:scale-[1.06]"
+                />
+                <div
+                  className="absolute inset-0 transition-opacity duration-500 group-hover:opacity-90"
+                  style={{
+                    backgroundImage:
+                      "linear-gradient(to top, rgba(22,19,15,0.82) 0%, rgba(22,19,15,0.28) 50%, rgba(22,19,15,0.1) 100%)",
+                  }}
+                />
+                <span className="eyebrow absolute start-4 top-4 text-[9px] text-bone/75">
+                  {edit.season}
+                </span>
+                <div className="absolute inset-x-0 bottom-0 flex flex-col items-center px-5 pb-7 text-center text-bone">
+                  <p className="font-display text-[28px] font-light tracking-[0.14em] uppercase leading-none text-bone transition-transform duration-500 group-hover:-translate-y-0.5 md:text-[32px]">
+                    {edit.brand}
+                  </p>
+                  <p className="mt-2.5 text-[12px] font-light tracking-[0.04em] text-bronze-2">
+                    {edit.offer}
+                  </p>
+                </div>
+              </Link>
+            </Reveal>
+          ))}
+        </div>
       </section>
 
       {/* ───────────────────────────────────── featured products */}
       <section id="featured" className="mx-auto max-w-[1680px] overflow-x-clip px-4 md:px-10">
         <Reveal>
           <SectionHead
-            index="۰۲"
+            index="۰۱"
             eyebrow="New Season"
             title="قطعه‌های برگزیدهٔ فصل"
             latin="Selected Pieces — Winter 1404"
@@ -257,7 +305,7 @@ export default function HomePage() {
 
             <div>
               <div className="flex items-center gap-4">
-                <span className="eyebrow text-bronze-2/80">۰۳</span>
+                <span className="eyebrow text-bronze-2/80">۰۲</span>
                 <span className="h-px w-10 bg-bone/30" />
                 <span className="eyebrow text-bone/40">The Boutique</span>
               </div>
@@ -299,7 +347,7 @@ export default function HomePage() {
       <section className="mx-auto max-w-[1680px] overflow-x-clip px-4 py-24 md:px-10 md:py-32">
         <Reveal>
           <SectionHead
-            index="۰۴"
+            index="۰۳"
             eyebrow="Collections"
             title="کالکشن‌های شیما"
             latin="Four Stories"
@@ -353,7 +401,7 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-[1680px] gap-12 px-4 py-24 md:px-10 md:py-32 lg:grid-cols-[1fr_1.25fr] lg:gap-24">
           <Reveal>
             <div className="flex items-center gap-4">
-              <span className="eyebrow text-bronze">۰۵</span>
+              <span className="eyebrow text-bronze">۰۴</span>
               <span className="h-px w-10 bg-ink/25" />
               <span className="eyebrow text-ink/40">Index</span>
             </div>
@@ -363,8 +411,8 @@ export default function HomePage() {
               دسته‌بندی‌ها
             </h2>
             <p className="mt-6 max-w-md text-[14px] leading-8 text-ink/60">
-              از پالتوی بیرونی تا کیف و شالِ تکمیل‌کننده — هفت خانوادهٔ محصول در بوتیک شیما،
-              دست‌چین‌شده برای استایلِ ماندگار.
+              از پالتوی بیرونی تا کفش و کیف و شالِ تکمیل‌کننده — هشت خانوادهٔ محصول در بوتیک
+              شیما، دست‌چین‌شده برای استایلِ زنانهٔ ماندگار.
             </p>
             <div className="mt-10 space-y-5">
               {SERVICES.map((service) => (
@@ -392,7 +440,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-[1680px] px-4 md:px-10">
           <Reveal>
             <SectionHead
-              index="۰۶"
+              index="۰۵"
               eyebrow="Lookbook"
               title="لُک‌بوکِ نْوار اِویِر"
               latin="Six Looks, One Season"
@@ -428,7 +476,7 @@ export default function HomePage() {
       <section className="mx-auto max-w-[1680px] overflow-x-clip px-4 py-24 md:px-10 md:py-32">
         <Reveal>
           <SectionHead
-            index="۰۷"
+            index="۰۶"
             eyebrow="Just In"
             title="تازه‌رسیده‌ها"
             latin="New Arrivals"
@@ -450,7 +498,7 @@ export default function HomePage() {
         <div className="mx-auto max-w-[1680px] px-4 py-24 md:px-10 md:py-32">
           <Reveal>
             <SectionHead
-              index="۰۸"
+              index="۰۷"
               eyebrow="Journal"
               title="مجلهٔ شیما"
               latin="Notes on Style & Craft"
@@ -492,7 +540,7 @@ export default function HomePage() {
       <section className="relative isolate overflow-hidden">
         <div className="relative min-h-[440px] w-full md:min-h-[540px]">
           <img
-            src="https://images.pexels.com/photos/41355088/pexels-photo-41355088.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1600&h=1000"
+            src="https://images.pexels.com/photos/31132019/pexels-photo-31132019.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=1600&h=1000"
             alt="بوتیک شیما در لاهیجان"
             loading="lazy"
             className="absolute inset-0 h-full w-full object-cover"
