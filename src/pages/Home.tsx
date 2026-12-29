@@ -72,7 +72,7 @@ const EDITORIAL_EDITS = [
     offer: "بوت و کیفِ زنانه · ارسالِ رایگان",
     season: "Footwear & Bags",
     image:
-      "https://images.pexels.com/photos/27256469/pexels-photo-27256469.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1050",
+      "https://images.pexels.com/photos/27256471/pexels-photo-27256471.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=900&h=1050",
   },
 ];
 
@@ -123,8 +123,8 @@ const LOOKBOOK = [
     latin: "Look 04",
   },
   {
-    src: "https://images.pexels.com/photos/27256469/pexels-photo-27256469.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=1000",
-    caption: "بوتِ بلندِ نیلوفر",
+    src: "https://images.pexels.com/photos/27256471/pexels-photo-27256471.jpeg?auto=compress&cs=tinysrgb&fit=crop&w=700&h=1000",
+    caption: "نیم‌بوتِ چرمِ پریسا",
     latin: "Look 05",
   },
   {
